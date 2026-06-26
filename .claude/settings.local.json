@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"C:\\\\Saket\\\\AI startup factory\" -Recurse -File | Where-Object { $_.Extension -in @\\('.py', '.ts', '.tsx', '.json', '.js'\\) } | Sort-Object DirectoryName | Select-Object FullName | Format-Table -AutoSize)",
+      "PowerShell(Copy-Item *)"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: ai-startup-factory-api
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: OPENAI_PRIMARY_MODEL
+        value: gpt-4o
+      - key: OPENAI_FAST_MODEL
+        value: gpt-4o-mini
+      - key: MAX_CONCURRENT_AGENTS
+        value: "50"
+      - key: AGENT_TIMEOUT_SECONDS
+        value: "120"
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./startup_factory.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SERPAPI_KEY
+        sync: false
+      - key: ALPHA_VANTAGE_KEY
+        sync: false
+      - key: VERCEL_FRONTEND_URL
+        sync: false
