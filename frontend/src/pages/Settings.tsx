@@ -1,7 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { userApi } from '../services/api'
 import { useState } from 'react'
-import { User, Shield, Brain, Bell, Save } from 'lucide-react'
+import { User, Shield, Brain, Save, Github, ExternalLink } from 'lucide-react'
+
+const GITHUB_URL = 'https://github.com/saketrjalamangala/AI-startup-factory'
 
 export default function Settings() {
   const qc = useQueryClient()
@@ -112,6 +114,27 @@ export default function Settings() {
           <Save className="w-4 h-4" />
           {saved ? 'Saved!' : updateMutation.isPending ? 'Saving...' : 'Save Profile'}
         </button>
+      </div>
+
+      {/* GitHub */}
+      <div className="card border-brand-400/20 bg-brand-400/5">
+        <div className="flex items-center gap-2 mb-3">
+          <Github className="w-4 h-4 text-brand-400" />
+          <h2 className="text-white font-semibold">Open Source</h2>
+        </div>
+        <p className="text-gray-400 text-sm mb-4">
+          AI Startup Factory is open source. Star the repo, report issues, or contribute on GitHub.
+        </p>
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary inline-flex items-center gap-2 text-sm"
+        >
+          <Github className="w-4 h-4" />
+          View on GitHub
+          <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+        </a>
       </div>
 
       {/* Governance Info */}

@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Rocket, Eye, EyeOff } from 'lucide-react'
+import { Rocket, Eye, EyeOff, Github } from 'lucide-react'
 import { authApi } from '../services/api'
 import { useAuthStore } from '../services/store'
+
+const GITHUB_URL = 'https://github.com/saketrjalamangala/AI-startup-factory'
 
 export default function Login() {
   const navigate = useNavigate()
@@ -33,14 +35,15 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4"
+      style={{ backgroundImage: 'radial-gradient(ellipse at 30% 40%, rgba(0,240,255,0.05) 0%, transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(204,0,255,0.05) 0%, transparent 60%)' }}>
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500 to-purple-600 mb-4">
-            <Rocket className="w-8 h-8 text-white" />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500 to-neon-purple mb-4 neon-pulse">
+            <Rocket className="w-8 h-8 text-gray-950" />
           </div>
-          <h1 className="text-2xl font-bold text-white">AI Startup Factory</h1>
+          <h1 className="text-2xl font-bold gradient-text">AI Startup Factory</h1>
           <p className="text-gray-400 mt-1 text-sm">The world's first autonomous startup incubator</p>
         </div>
 
@@ -121,9 +124,20 @@ export default function Login() {
           </form>
         </div>
 
-        <p className="text-center text-xs text-gray-500 mt-6">
-          Powered by GPT-4o · Data from Google, Microsoft & Stocks
-        </p>
+        <div className="mt-6 flex flex-col items-center gap-2">
+          <p className="text-center text-xs text-gray-500">
+            Powered by GPT-4o · Data from Google, Microsoft & Stocks
+          </p>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-brand-400 transition-colors"
+          >
+            <Github className="w-3.5 h-3.5" />
+            View on GitHub
+          </a>
+        </div>
       </div>
     </div>
   )

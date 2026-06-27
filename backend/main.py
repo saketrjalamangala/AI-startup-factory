@@ -49,8 +49,9 @@ app = FastAPI(
 import os
 
 _VERCEL_URL = os.environ.get("VERCEL_FRONTEND_URL", "")
+_FRONTEND_URL = os.environ.get("FRONTEND_URL", "")  # GitHub Pages or any deployed frontend
 _LOCAL_ORIGINS = ["http://localhost:3000", "http://localhost:5173", "http://localhost:5174"]
-ALLOWED_ORIGINS = _LOCAL_ORIGINS + ([_VERCEL_URL] if _VERCEL_URL else [])
+ALLOWED_ORIGINS = _LOCAL_ORIGINS + [u for u in [_VERCEL_URL, _FRONTEND_URL] if u]
 
 app.add_middleware(
     CORSMiddleware,

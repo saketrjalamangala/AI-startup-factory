@@ -10,6 +10,8 @@
   body {
     @apply bg-gray-950 text-gray-100 font-sans antialiased;
     min-height: 100vh;
+    background-image: radial-gradient(ellipse at 20% 50%, rgba(0, 240, 255, 0.03) 0%, transparent 50%),
+                      radial-gradient(ellipse at 80% 20%, rgba(204, 0, 255, 0.03) 0%, transparent 50%);
   }
 
   ::-webkit-scrollbar {
@@ -20,7 +22,11 @@
     @apply bg-gray-900;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gray-700 rounded-full;
+    background: #00ccdd;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00f0ff;
   }
 }
 
@@ -30,25 +36,35 @@
   }
 
   .card-hover {
-    @apply card transition-all duration-200 hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-500/10;
+    @apply card transition-all duration-200 hover:border-brand-400/40;
+  }
+  .card-hover:hover {
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.12), 0 8px 32px rgba(0, 240, 255, 0.06);
   }
 
   .btn-primary {
-    @apply bg-brand-500 hover:bg-brand-600 text-white font-semibold px-4 py-2 rounded-xl
+    @apply bg-brand-500 hover:bg-brand-400 text-gray-950 font-semibold px-4 py-2 rounded-xl
            transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed
            focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-900;
+    box-shadow: 0 0 12px rgba(0, 204, 221, 0.4);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
   }
 
   .btn-secondary {
     @apply bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium px-4 py-2 rounded-xl
-           border border-gray-700 transition-all duration-150
-           focus:outline-none focus:ring-2 focus:ring-gray-600;
+           border border-gray-700 hover:border-brand-500/40 transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-brand-400/50;
   }
 
   .input {
     @apply bg-gray-800 border border-gray-700 text-gray-100 rounded-xl px-4 py-2.5 w-full
-           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400/50
            placeholder:text-gray-500 transition-all duration-150;
+  }
+  .input:focus {
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
   }
 
   .badge {
@@ -76,15 +92,21 @@
   }
 }
 
-/* Gradient text */
+/* Neon gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #6080ff 0%, #a78bfa 50%, #60a5fa 100%);
+  background: linear-gradient(135deg, #00f0ff 0%, #cc00ff 50%, #ff0099 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Animated gradient border */
+/* Neon glow text */
+.neon-text {
+  color: #00f0ff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+/* Animated neon gradient border */
 .glow-border {
   position: relative;
 }
@@ -93,11 +115,20 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: linear-gradient(135deg, #6080ff, #a78bfa, #60a5fa);
+  background: linear-gradient(135deg, #00f0ff, #cc00ff, #ff0099);
   opacity: 0;
   transition: opacity 0.3s;
   z-index: -1;
 }
 .glow-border:hover::before {
   opacity: 1;
+}
+
+/* Neon pulse animation */
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 240, 255, 0.4), 0 0 16px rgba(0, 240, 255, 0.2); }
+  50%       { box-shadow: 0 0 16px rgba(0, 240, 255, 0.7), 0 0 32px rgba(0, 240, 255, 0.35); }
+}
+.neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
 }
